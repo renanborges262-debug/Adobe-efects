@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetroTopaz AI COMPLETE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#050505;
+overflow-x:hidden;
+color:white;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#0011ff55,transparent 40%),
+radial-gradient(circle at bottom,#ff006655,transparent 40%);
+z-index:-1;
+}
+
+header{
+padding:20px;
+text-align:center;
+font-size:34px;
+font-weight:bold;
+color:#00e5ff;
+text-shadow:0 0 20px #00e5ff;
+letter-spacing:3px;
+}
+
+.container{
+padding:15px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.upload-box{
+border:2px dashed #00e5ff;
+padding:35px;
+text-align:center;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px #00e5ff55;
+}
+
+.upload-box input{
+margin-top:15px;
+color:white;
+}
+
+.preview{
+width:100%;
+height:260px;
+border-radius:20px;
+overflow:hidden;
+background:#111;
+border:2px solid #00e5ff55;
+position:relative;
+}
+
+.compare-container{
+position:relative;
+width:100%;
+height:100%;
+overflow:hidden;
+border-radius:20px;
+}
+
+#beforeImage,
+#afterImage{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+top:0;
+left:0;
+transition:0.3s;
+image-rendering:high-quality;
+}
+
+#afterImage{
+clip-path:inset(0 50% 0 0);
+filter:contrast(120%);
+}
+
+#compareSlider{
+position:absolute;
+width:100%;
+bottom:10px;
+left:0;
+z-index:5;
+accent-color:#00e5ff;
+}
+
+.slider-line{
+position:absolute;
+top:0;
+left:50%;
+width:4px;
+height:100%;
+background:#00e5ff;
+box-shadow:0 0 15px #00e5ff;
+z-index:4;
+}
+
+.section-title{
+font-size:22px;
+color:#ff00ff;
+text-shadow:0 0 15px #ff00ff;
+}
+
+.cc-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.cc-card{
+padding:15px;
+border-radius:18px;
+background:rgba(255,255,255,0.05);
+border:1px solid #ffffff22;
+backdrop-filter:blur(12px);
+transition:0.3s;
+cursor:pointer;
+}
+
+.cc-card:hover{
+transform:scale(1.05);
+border-color:#00e5ff;
+box-shadow:0 0 25px #00e5ff;
+}
+
+.cc-card h3{
+font-size:15px;
+margin-bottom:8px;
+color:#00e5ff;
+}
+
+.cc-card p{
+font-size:11px;
+opacity:0.8;
+}
+
+.slider-box{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.slider-box label{
+font-size:13px;
+color:#00e5ff;
+margin-bottom:5px;
+display:block;
+}
+
+.slider-box input{
+width:100%;
+accent-color:#00e5ff;
+}
+
+.btns{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+button{
+padding:16px;
+border:none;
+border-radius:18px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.ai-btn{
+background:#00e5ff;
+color:black;
+box-shadow:0 0 25px #00e5ff;
+}
+
+.export-btn{
+background:#ff00ff;
+color:white;
+box-shadow:0 0 25px #ff00ff;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+footer{
+padding:25px;
+text-align:center;
+opacity:0.6;
+font-size:12px;
+}
+
+.glow{
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #00e5ff;
+}
+to{
+text-shadow:0 0 25px #ff00ff;
+}
+}
+
+</style>
+</head>
+<body>
+
+<header class="glow">
+RETROTOPAZ AI COMPLETE
+</header>
+
+<div class="container">
+
+<div class="upload-box">
+
+<h2>Importar Vídeo ou Foto</h2>
+
+<input type="file"
+id="fileInput"
+accept="image/*,video/*">
+
+</div>
+
+<div class="preview">
+
+<div class="compare-container">
+
+<img id="beforeImage" src="">
+<img id="afterImage" src="">
+
+<div class="slider-line"
+id="sliderLine"></div>
+
+<input type="range"
+id="compareSlider"
+min="0"
+max="100"
+value="50">
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+CC ULTRA NÍTIDAS
+</h2>
+
+<div class="cc-grid">
+
+<div class="cc-card">
+<h3>Ultra Sharp CC</h3>
+<p>Nitidez cinematográfica</p>
+</div>
+
+<div class="cc-card">
+<h3>Topaz RTX CC</h3>
+<p>Qualidade RTX extrema</p>
+</div>
+
+<div class="cc-card">
+<h3>RTX Dark CC</h3>
+<p>Escuro ultra realista</p>
+</div>
+
+<div class="cc-card">
+<h3>TikTok Viral CC</h3>
+<p>Edit viral profissional</p>
+</div>
+
+<div class="cc-card">
+<h3>Hyper Detail CC</h3>
+<p>Máxima definição</p>
+</div>
+
+<div class="cc-card">
+<h3>Night Glow CC</h3>
+<p>Glow escuro premium</p>
+</div>
+
+<div class="cc-card">
+<h3>Ultra Cinematic CC</h3>
+<p>Visual filme Netflix</p>
+</div>
+
+<div class="cc-card">
+<h3>Crystal 4K CC</h3>
+<p>4K cristalino</p>
+</div>
+
+<div class="cc-card">
+<h3>Velocity Pro CC</h3>
+<p>Fluidez extrema</p>
+</div>
+
+<div class="cc-card">
+<h3>Shadow Blue CC</h3>
+<p>Azul cinematográfico</p>
+</div>
+
+</div>
+
+<div class="slider-box">
+
+<div>
+<label>Contraste</label>
+<input type="range"
+id="contrast"
+min="50"
+max="300"
+value="100">
+</div>
+
+<div>
+<label>Saturação</label>
+<input type="range"
+id="saturation"
+min="50"
+max="300"
+value="100">
+</div>
+
+<div>
+<label>Brilho</label>
+<input type="range"
+id="brightness"
+min="50"
+max="200"
+value="100">
+</div>
+
+<div>
+<label>Blur</label>
+<input type="range"
+id="blur"
+min="0"
+max="10"
+value="0">
+</div>
+
+</div>
+
+<div class="btns">
+
+<button class="ai-btn"
+onclick="improveAI()">
+MELHORAR COM IA
+</button>
+
+<button class="export-btn">
+EXPORTAR 4K / 8K
+</button>
+
+</div>
+
+</div>
+
+<footer>
+RetroTopaz AI COMPLETE © 2026
+</footer>
+
+<script>
+
+const input =
+document.getElementById("fileInput");
+
+let afterImage =
+document.getElementById("afterImage");
+
+input.addEventListener("change", function(){
+
+const file = this.files[0];
+
+if(!file) return;
+
+const url =
+URL.createObjectURL(file);
+
+const container =
+document.querySelector(".compare-container");
+
+container.innerHTML = "";
+
+if(file.type.startsWith("video")){
+
+container.innerHTML = `
+
+<video id="beforeImage"
+src="${url}"
+autoplay
+loop
+muted
+playsinline></video>
+
+<video id="afterImage"
+src="${url}"
+autoplay
+loop
+muted
+playsinline></video>
+
+<div class="slider-line"
+id="sliderLine"></div>
+
+<input type="range"
+id="compareSlider"
+min="0"
+max="100"
+value="50">
+
+`;
+
+}else{
+
+container.innerHTML = `
+
+<img id="beforeImage"
+src="${url}">
+
+<img id="afterImage"
+src="${url}">
+
+<div class="slider-line"
+id="sliderLine"></div>
+
+<input type="range"
+id="compareSlider"
+min="0"
+max="100"
+value="50">
+
+`;
+
+}
+
+afterImage =
+document.getElementById("afterImage");
+
+setupSlider();
+
+});
+
+function setupSlider(){
+
+const compareSlider =
+document.getElementById("compareSlider");
+
+const sliderLine =
+document.getElementById("sliderLine");
+
+compareSlider.addEventListener("input", ()=>{
+
+const value = compareSlider.value;
+
+afterImage.style.clipPath =
+`inset(0 ${100-value}% 0 0)`;
+
+sliderLine.style.left =
+value + "%";
+
+});
+
+}
+
+setupSlider();
+
+const ccCards =
+document.querySelectorAll(".cc-card");
+
+ccCards.forEach(card=>{
+
+card.addEventListener("click", ()=>{
+
+const title =
+card.querySelector("h3").innerText;
+
+switch(title){
+
+case "Ultra Sharp CC":
+
+afterImage.style.filter =
+`
+contrast(170%)
+saturate(150%)
+brightness(108%)
+drop-shadow(0 0 8px #ffffff55)
+`;
+
+break;
+
+case "Topaz RTX CC":
+
+afterImage.style.filter =
+`
+contrast(240%)
+saturate(185%)
+brightness(110%)
+drop-shadow(0 0 18px #00c3ff99)
+`;
+
+break;
+
+case "RTX Dark CC":
+
+afterImage.style.filter =
+`
+brightness(75%)
+contrast(220%)
+saturate(155%)
+drop-shadow(0 0 15px #00aeff99)
+`;
+
+break;
+
+case "TikTok Viral CC":
+
+afterImage.style.filter =
+`
+brightness(80%)
+contrast(210%)
+saturate(150%)
+hue-rotate(-8deg)
+drop-shadow(0 0 16px #00bfff99)
+`;
+
+break;
+
+case "Hyper Detail CC":
+
+afterImage.style.filter =
+`
+contrast(250%)
+saturate(190%)
+brightness(108%)
+`;
+
+break;
+
+case "Night Glow CC":
+
+afterImage.style.filter =
+`
+brightness(72%)
+contrast(220%)
+saturate(165%)
+drop-shadow(0 0 25px #009dff99)
+`;
+
+break;
+
+case "Ultra Cinematic CC":
+
+afterImage.style.filter =
+`
+brightness(78%)
+contrast(200%)
+saturate(145%)
+sepia(5%)
+`;
+
+break;
+
+case "Crystal 4K CC":
+
+afterImage.style.filter =
+`
+brightness(112%)
+contrast(170%)
+saturate(170%)
+`;
+
+break;
+
+case "Velocity Pro CC":
+
+afterImage.style.filter =
+`
+contrast(210%)
+saturate(180%)
+brightness(104%)
+`;
+
+break;
+
+case "Shadow Blue CC":
+
+afterImage.style.filter =
+`
+brightness(82%)
+contrast(200%)
+saturate(145%)
+hue-rotate(-15deg)
+`;
+
+break;
+
+}
+
+});
+
+});
+
+const contrast =
+document.getElementById("contrast");
+
+const saturation =
+document.getElementById("saturation");
+
+const brightness =
+document.getElementById("brightness");
+
+const blur =
+document.getElementById("blur");
+
+function updateFilters(){
+
+afterImage.style.filter =
+`
+contrast(${contrast.value}%)
+saturate(${saturation.value}%)
+brightness(${brightness.value}%)
+blur(${blur.value}px)
+drop-shadow(0 0 12px #00c3ff88)
+`;
+
+}
+
+contrast.addEventListener(
+"input",
+updateFilters
+);
+
+saturation.addEventListener(
+"input",
+updateFilters
+);
+
+brightness.addEventListener(
+"input",
+updateFilters
+);
+
+blur.addEventListener(
+"input",
+updateFilters
+);
+
+function improveAI(){
+
+afterImage.style.filter =
+`
+contrast(260%)
+saturate(190%)
+brightness(110%)
+drop-shadow(0 0 20px #00c3ff99)
+`;
+
+alert("Qualidade IA RTX aplicada!");
+
+}
+
+</script>
+
+</body>
+</html>
